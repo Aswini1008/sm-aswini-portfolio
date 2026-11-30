@@ -1577,6 +1577,28 @@ html {
   mask-image: radial-gradient(ellipse at center, black, transparent 78%);
   pointer-events: none;
 }
+.project-visual::after {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(0.65rem, 1.6vw, 1.2rem);
+  border: 1px solid color-mix(in oklch, var(--primary) 48%, var(--border));
+  border-radius: 0.7rem;
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--primary) 12%, transparent),
+    0 0 1.5rem color-mix(in oklch, var(--primary) 14%, transparent),
+    inset 0 0 1rem color-mix(in oklch, var(--primary) 5%, transparent);
+  content: "";
+  pointer-events: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.project-image-link:hover::after,
+.project-image-link:focus-visible::after {
+  border-color: color-mix(in oklch, var(--primary) 78%, var(--cyan-soft));
+  box-shadow:
+    0 0 0 1px color-mix(in oklch, var(--primary) 22%, transparent),
+    0 0 1.8rem color-mix(in oklch, var(--primary) 24%, transparent),
+    inset 0 0 1.2rem color-mix(in oklch, var(--primary) 8%, transparent);
+}
 .project-preview {
   z-index: 1;
   width: 100%;
@@ -1938,6 +1960,7 @@ html {
 
 @media (prefers-reduced-motion: reduce) {
   .project-card:hover .project-preview,
+  .project-image-link::after,
   .nav-link::after { transition: none; }
 }
 
@@ -2367,5 +2390,116 @@ html {
 
   .journey-column-experience .timeline-dot {
     left: -1.34rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .portfolio-section {
+    padding-block: 5.5rem;
+  }
+
+  .hero-section {
+    min-height: 0;
+    padding-block: 4rem 2rem;
+  }
+
+  .hero-layout {
+    min-height: 0;
+    align-items: start;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-copy {
+    max-width: 48rem;
+  }
+
+  .hero-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(3.75rem, 8vw, 5rem);
+  }
+
+  .hero-visual {
+    width: min(100%, 46rem);
+    min-height: clamp(23rem, 48vw, 29rem);
+    margin-inline: auto;
+  }
+
+  .hero-scene {
+    inset: 0;
+  }
+
+  .visual-note-top {
+    right: 2%;
+  }
+
+  .visual-note-bottom {
+    left: 2%;
+  }
+
+  .about-layout {
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-portrait {
+    width: min(100%, 36rem);
+    min-height: 28rem;
+    margin-inline: auto;
+  }
+
+  .projects-list {
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .projects-list > .project-card,
+  .projects-list > .project-card:nth-child(even) {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-visual,
+  .project-card:nth-child(even) .project-visual {
+    min-height: 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .project-homepage-image {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+
+  .project-content,
+  .project-card:nth-child(even) .project-content {
+    padding: clamp(1.5rem, 3vw, 2rem);
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .journey-grid {
+    gap: 2rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .footer-right {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
   }
 }
