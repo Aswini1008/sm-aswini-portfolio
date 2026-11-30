@@ -47,7 +47,6 @@ import { CustomCursor } from "@/components/effects/CustomCursor";
 import { MotionEffects } from "@/components/effects/MotionEffects";
 import { ScrollProgress } from "@/components/effects/ScrollProgress";
 import { SmoothScroll } from "@/components/effects/SmoothScroll";
-import { TiltCard } from "@/components/effects/TiltCard";
 import { ThemeToggle } from "@/components/portfolio/ThemeToggle";
 
 const HeroScene = lazy(() =>
@@ -137,32 +136,43 @@ const skillGroups = [
 const projects = [
   {
     number: "01",
-    category: "Full-stack web application",
-    title: "Church Management Web Application",
+    category: "Community platform",
+    title: "St. Joseph's Church Website",
     description:
-      "A full-stack web application for parish management, image galleries, announcements and administrative management.",
+      "A full-stack church management web application with event scheduling, a media gallery, announcements, role-based administration and a responsive, mobile-first interface.",
     technologies: ["React.js", "Bootstrap", "Node.js", "Express.js", "MongoDB"],
-    preview: "church" as const,
+    screenshot: "/st-josephs-homepage.png",
     liveUrl: "https://stjosephskamplar.org/",
   },
   {
     number: "02",
     category: "Company website",
-    title: "PR Power Infrastructure",
+    title: "PR Power",
     subtitle: "Power infrastructure company website",
     description:
-      "A responsive business website that converts company requirements into clear, professional layouts.",
+      "A modern, responsive website presenting PR Power Infrastructure's services, capabilities and business presence through a clean digital experience. Design, development and deployment.",
     technologies: ["React.js", "Tailwind CSS"],
-    preview: "nexbyta" as const,
+    screenshot: "/pr-power-homepage.png",
     liveUrl: "https://prpowerinfra.com/",
   },
   {
     number: "03",
+    category: "Company website",
+    title: "Nexbyta Technologies",
+    subtitle: "Technology and digital solutions website",
+    description:
+      "A modern, responsive company website showcasing Nexbyta Technologies' services, training and digital solutions through a clear online experience.",
+    technologies: [],
+    screenshot: "/nexbyta-homepage.png",
+    liveUrl: "https://www.nexbyta.com/",
+  },
+  {
+    number: "04",
     category: "Final-year AI & IoT project",
     title: "VoltGuard",
     subtitle: "AI and IoT battery pack monitoring",
     description:
-      "A final-year project for monitoring battery health and identifying abnormal operating conditions. Implementation status is still being validated.",
+      "A battery monitoring dashboard for viewing vehicle status, battery health, cell-level metrics, live trends and anomaly alerts.",
     technologies: [
       "ESP32",
       "React.js",
@@ -172,7 +182,8 @@ const projects = [
       "Python",
       "Isolation Forest",
     ],
-    preview: "battery" as const,
+    screenshot: "/voltguard-homepage.png",
+    liveUrl: "https://ev-webdashboard.vercel.app/",
   },
 ];
 
@@ -636,243 +647,6 @@ function SkillsSection() {
   );
 }
 
-function ChurchWebsitePreview() {
-  return (
-    <div
-      className="project-preview church-preview"
-      role="img"
-      aria-label="Illustrative interface concept for a parish website; this is not a supplied project screenshot"
-    >
-      <div className="preview-browser-bar">
-        <span className="window-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>parish / community</span>
-        <span className="preview-browser-label">ILLUSTRATIVE UI</span>
-      </div>
-      <div className="church-site">
-        <div className="church-site-nav">
-          <span className="church-site-brand">
-            <span aria-hidden="true">✳</span> PARISH
-          </span>
-          <span>Home&nbsp;&nbsp; Community&nbsp;&nbsp; Gallery</span>
-          <span className="church-site-admin">Admin</span>
-        </div>
-        <div className="church-site-hero">
-          <div className="church-site-copy">
-            <span className="preview-eyebrow">A PLACE TO GATHER</span>
-            <strong>
-              Faith.
-              <br />
-              Community.
-              <br />
-              <em>Together.</em>
-            </strong>
-            <span className="church-site-link">
-              Discover our parish <ArrowRight aria-hidden="true" />
-            </span>
-          </div>
-          <div className="church-site-art" aria-hidden="true">
-            <span className="church-scene-sun" />
-            <span className="church-scene-ground" />
-            <div className="church-building">
-              <span className="church-main-roof" />
-              <div className="church-tower">
-                <span className="church-tower-roof" />
-                <span className="church-cross" />
-                <span className="church-tower-window" />
-              </div>
-              <span className="church-windows">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span className="church-door" />
-            </div>
-          </div>
-        </div>
-        <div className="church-site-strip">
-          <span>PARISH LIFE</span>
-          <span>Announcements</span>
-          <span>Photo gallery</span>
-          <span>Community</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function NexbytaPreview() {
-  return (
-    <div
-      className="project-preview nexbyta-preview"
-      role="img"
-      aria-label="Illustrative website concept for PR Power Infrastructure; this is not a supplied project screenshot"
-    >
-      <div className="preview-browser-bar">
-        <span className="window-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>nexbyta / digital services</span>
-        <span className="preview-browser-label">ILLUSTRATIVE UI</span>
-      </div>
-      <div className="nexbyta-site">
-        <div className="nexbyta-site-nav">
-          <span>
-            <b>N</b> NEXBYTA
-          </span>
-          <span>Services&nbsp;&nbsp; Learning&nbsp;&nbsp; About</span>
-          <span className="nexbyta-nav-cta">
-            Let&apos;s talk <ArrowUpRight aria-hidden="true" />
-          </span>
-        </div>
-        <div className="nexbyta-site-hero">
-          <div>
-            <span className="preview-eyebrow">TECHNOLOGY / LEARNING / GROWTH</span>
-            <strong>
-              Ideas into
-              <br />
-              <em>digital impact.</em>
-            </strong>
-            <span className="nexbyta-site-copy">
-              Training, technology and thoughtful digital solutions.
-            </span>
-            <span className="nexbyta-site-button">
-              Explore what we do <ArrowRight aria-hidden="true" />
-            </span>
-          </div>
-          <div className="nexbyta-orbit-art" aria-hidden="true">
-            <span />
-            <i />
-            <b>N</b>
-          </div>
-        </div>
-        <div className="nexbyta-service-row">
-          <span>
-            <Code2 aria-hidden="true" /> Development
-          </span>
-          <span>
-            <GraduationCap aria-hidden="true" /> Training
-          </span>
-          <span>
-            <Globe2 aria-hidden="true" /> Digital solutions
-          </span>
-        </div>
-        <div className="nexbyta-mobile" aria-hidden="true">
-          <div className="nexbyta-mobile-notch" />
-          <span className="preview-eyebrow">NEXBYTA</span>
-          <strong>
-            Build what
-            <br />
-            <em>comes next.</em>
-          </strong>
-          <span className="nexbyta-mobile-orbit">N</span>
-          <span className="nexbyta-mobile-cta">
-            Discover <ArrowRight aria-hidden="true" />
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function BatteryPreview() {
-  return (
-    <div
-      className="project-preview battery-preview"
-      role="img"
-      aria-label="Illustrative EV battery monitoring dashboard concept with placeholder telemetry; no live data is shown"
-    >
-      <div className="preview-browser-bar">
-        <span className="window-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>cellwatch / monitoring</span>
-        <span className="preview-browser-label">CONCEPT · NO LIVE DATA</span>
-      </div>
-      <div className="battery-dashboard">
-        <aside className="battery-sidebar" aria-hidden="true">
-          <span className="battery-brand">
-            <BatteryCharging />
-          </span>
-          <i />
-          <i />
-          <i />
-          <span className="battery-sidebar-bottom" />
-        </aside>
-        <div className="battery-main">
-          <div className="battery-dashboard-heading">
-            <span>
-              <small>MONITORING / OVERVIEW</small>
-              <strong>Battery health</strong>
-            </span>
-            <span className="battery-live-pill">
-              <i /> Prototype view
-            </span>
-          </div>
-          <div className="battery-metrics">
-            <div>
-              <small>PACK VOLTAGE</small>
-              <strong>
-                --<i> V</i>
-              </strong>
-              <span>Awaiting telemetry</span>
-            </div>
-            <div>
-              <small>TEMPERATURE</small>
-              <strong>
-                --<i> °C</i>
-              </strong>
-              <span>Awaiting telemetry</span>
-            </div>
-            <div>
-              <small>ANOMALY MODEL</small>
-              <strong>
-                <em>Ready</em>
-              </strong>
-              <span>Isolation Forest</span>
-            </div>
-          </div>
-          <div className="battery-cells-panel">
-            <div className="battery-panel-heading">
-              <span>Cell-level view</span>
-              <small>Sample layout · no live values</small>
-            </div>
-            <div className="battery-cell-grid" aria-hidden="true">
-              {Array.from({ length: 24 }, (_, index) => (
-                <i key={index} className={index === 17 ? "battery-cell-highlight" : ""} />
-              ))}
-            </div>
-            <div className="battery-cell-legend">
-              <span>
-                <i /> Normal range
-              </span>
-              <span>
-                <i /> Review indicator
-              </span>
-              <span>Voltage: --</span>
-            </div>
-          </div>
-        </div>
-        <div className="battery-alert">
-          <Activity aria-hidden="true" />
-          <span>
-            <strong>Early anomaly detection</strong>
-            <small>Prototype visualization</small>
-          </span>
-          <span className="battery-alert-dot" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function ProjectCard({
   number,
   category,
@@ -880,7 +654,7 @@ function ProjectCard({
   subtitle,
   description,
   technologies,
-  preview,
+  screenshot,
   liveUrl,
 }: {
   number: string;
@@ -889,22 +663,25 @@ function ProjectCard({
   subtitle?: string;
   description: string;
   technologies: string[];
-  preview: "church" | "nexbyta" | "battery";
-  liveUrl?: string;
+  screenshot: string;
+  liveUrl: string;
 }) {
-  const previewComponents = {
-    church: ChurchWebsitePreview,
-    nexbyta: NexbytaPreview,
-    battery: BatteryPreview,
-  };
-  const Preview = previewComponents[preview];
-
   return (
-    <TiltCard>
-      <div className="project-visual">
-        <Preview />
-        <span className="project-visual-index">{number} / 03</span>
-      </div>
+    <article className="project-card">
+      <a
+        className="project-visual project-image-link"
+        href={liveUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`View ${title} live project`}
+      >
+        <img
+          className="project-homepage-image"
+          src={screenshot}
+          alt={`${title} homepage`}
+          loading="lazy"
+        />
+      </a>
       <div className="project-content">
         <p className="project-category">{category}</p>
         <div className="project-title-row">
@@ -913,47 +690,27 @@ function ProjectCard({
         </div>
         {subtitle ? <p className="project-subtitle">{subtitle}</p> : null}
         <p className="project-description">{description}</p>
-        <ul className="project-tags" aria-label="Technologies">
-          {technologies.map((technology) => (
-            <li key={technology}>{technology}</li>
-          ))}
-        </ul>
+        {technologies.length > 0 ? (
+          <ul className="project-tags" aria-label="Technologies">
+            {technologies.map((technology) => (
+              <li key={technology}>{technology}</li>
+            ))}
+          </ul>
+        ) : null}
         <div className="project-actions">
-          {liveUrl ? (
-            <Button asChild size="sm" className="project-link-button">
-              <a href={liveUrl} target="_blank" rel="noreferrer" aria-label={`Open ${title} live website`}>
-                Live demo <ExternalLink aria-hidden="true" />
-              </a>
-            </Button>
-          ) : (
-            <Button
-              type="button"
-              size="sm"
-              className="project-link-button"
-              disabled
-              aria-label="Live Demo URL not provided yet"
-              title="A live project URL has not been provided yet."
+          <Button asChild size="sm" className="project-link-button">
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${title} live demo`}
             >
-              Preview unavailable <ExternalLink aria-hidden="true" />
-            </Button>
-          )}
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            className="project-github-button"
-            disabled
-            aria-label="GitHub URL not provided yet"
-            title="A repository URL has not been provided yet."
-          >
-            <Github aria-hidden="true" /> GitHub
+              Live demo <ExternalLink aria-hidden="true" />
+            </a>
           </Button>
         </div>
-        {!liveUrl ? (
-          <p className="project-link-note">Live project link pending confirmation.</p>
-        ) : null}
       </div>
-    </TiltCard>
+    </article>
   );
 }
 
@@ -966,10 +723,10 @@ function ProjectsSection() {
             eyebrow="03 / Selected work"
             title="My"
             accent="work"
-            description="A selection of full-stack, product and applied AI work."
+            description="A community platform, company websites, and an applied AI & IoT project."
           />
           <span className="projects-count">
-            <span>03</span> case studies
+            <span>04</span> case studies
           </span>
         </div>
         <div className="projects-list">
@@ -1166,7 +923,13 @@ function ContactSection() {
       return;
     }
 
-    setFormMessage("Your message was not sent because email delivery is not connected yet.");
+    const body = `Name: ${result.data.name}\nEmail: ${result.data.email}\n\n${result.data.message}`;
+    const subject = encodeURIComponent(result.data.subject);
+    const message = encodeURIComponent(body);
+    const mailtoUrl = `${emailUrl}?subject=${subject}&body=${message}`;
+
+    setFormMessage("Your email app should open. Press Send there to deliver the message.");
+    window.location.href = mailtoUrl;
   }
 
   return (
@@ -1340,8 +1103,7 @@ function ContactSection() {
               Send message <ArrowUpRight aria-hidden="true" />
             </Button>
             <p className="form-footnote">
-              The form is not connected to email yet; submitting will not send or store your
-              details.
+              This opens your email app with the message filled in. You’ll need to press Send there.
             </p>
           </form>
         </div>

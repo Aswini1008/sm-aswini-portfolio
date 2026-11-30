@@ -767,8 +767,8 @@ html {
 .projects-count { flex: 0 0 auto; margin-bottom: 0.4rem; color: var(--muted-foreground); font-size: 0.72rem; }
 .projects-count span { margin-right: 0.4rem; color: var(--violet-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1rem; }
 .projects-grid { display: grid; gap: 1.1rem; margin-top: 2.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.project-card { position: relative; overflow: hidden; border: 1px solid color-mix(in oklch, var(--primary) 56%, var(--border)); border-radius: 0.55rem; background-color: color-mix(in oklch, var(--card) 82%, var(--background)); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
-.project-card:hover { border-color: color-mix(in oklch, var(--primary) 88%, var(--border)); box-shadow: 0 1rem 2.5rem color-mix(in oklch, var(--primary) 8%, transparent); transform: translateY(-3px); }
+.project-card { position: relative; overflow: hidden; border: 1px solid color-mix(in oklch, var(--primary) 56%, var(--border)); border-radius: 0.55rem; background-color: color-mix(in oklch, var(--card) 82%, var(--background)); transition: border-color 180ms ease, box-shadow 180ms ease; }
+.project-card:hover { border-color: color-mix(in oklch, var(--primary) 88%, var(--border)); box-shadow: 0 1rem 2.5rem color-mix(in oklch, var(--primary) 8%, transparent); transform: none; }
 .tilt-card { transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transform-style: preserve-3d; transition: border-color 180ms ease, transform 220ms ease, box-shadow 180ms ease; }
 .tilt-card:hover { transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-3px); }
 .tilt-card::after { position: absolute; z-index: 2; inset: 0; background: radial-gradient(360px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in oklch, var(--primary) 17%, transparent), transparent 58%); content: ""; opacity: 0; pointer-events: none; transition: opacity 180ms ease; }
@@ -1129,7 +1129,6 @@ html {
 }
 
 .skill-card,
-.project-card,
 .timeline-entry {
   translate: 0 12px;
   opacity: 0;
@@ -1137,7 +1136,6 @@ html {
 }
 
 .portfolio-section.is-visible .skill-card,
-.portfolio-section.is-visible .project-card,
 .portfolio-section.is-visible .timeline-entry {
   translate: 0 0;
   opacity: 1;
@@ -1147,8 +1145,6 @@ html {
 .portfolio-section.is-visible .timeline-entry:nth-child(2) { transition-delay: 90ms; }
 .portfolio-section.is-visible .skill-card:nth-child(3),
 .portfolio-section.is-visible .timeline-entry:nth-child(3) { transition-delay: 180ms; }
-.portfolio-section.is-visible .project-card:nth-child(2) { transition-delay: 120ms; }
-
 .skill-list li {
   translate: 0 5px;
   opacity: 0;
@@ -1543,10 +1539,9 @@ html {
   box-shadow: 0 1.8rem 4.5rem color-mix(in oklch, oklch(0.04 0.02 280) 17%, transparent);
   grid-template-columns: minmax(0, 1.22fr) minmax(20rem, 0.78fr);
 }
-.projects-list > .project-card:first-child { min-height: 31rem; }
-.projects-list > .project-card:not(:first-child) { min-height: 27rem; }
+.projects-list > .project-card { min-height: 32rem; }
 .projects-list > .project-card:nth-child(even) { grid-template-columns: minmax(20rem, 0.78fr) minmax(0, 1.22fr); }
-.project-card:hover { border-color: color-mix(in oklch, var(--primary) 55%, var(--border)); }
+.project-card:hover { border-color: color-mix(in oklch, var(--primary) 55%, var(--border)); transform: none; }
 .tilt-card::after {
   background: radial-gradient(420px circle at var(--glow-x, 50%) var(--glow-y, 50%), color-mix(in oklch, var(--primary) 12%, transparent), transparent 62%);
 }
@@ -1554,16 +1549,16 @@ html {
   position: relative;
   display: grid;
   min-width: 0;
-  min-height: 26rem;
+  min-height: 32rem;
   align-items: center;
   justify-items: center;
   overflow: hidden;
   border-right: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
-  background:
-    radial-gradient(ellipse at 46% 48%, color-mix(in oklch, var(--primary) 13%, transparent), transparent 57%),
-    linear-gradient(135deg, color-mix(in oklch, var(--secondary) 92%, var(--background)), var(--background));
-  padding: 2.2rem;
+  background: var(--secondary);
+  padding: 0;
 }
+.project-image-link { cursor: pointer; }
+.project-homepage-image { display: block; width: 100%; height: 100%; min-height: 32rem; object-fit: cover; object-position: top center; }
 .project-card:nth-child(even) .project-visual {
   grid-column: 2;
   grid-row: 1;
@@ -1594,7 +1589,6 @@ html {
   box-shadow: 0 1.5rem 3.5rem color-mix(in oklch, oklch(0.02 0.02 285) 35%, transparent);
   transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.project-card:hover .project-preview { transform: translateY(-0.2rem) scale(1.012); }
 .project-visual-index {
   position: absolute;
   z-index: 2;
@@ -1635,7 +1629,6 @@ html {
   line-height: 1.1;
   letter-spacing: -0.055em;
 }
-.project-card:nth-child(3) .project-title-row h3 { font-size: clamp(1.55rem, 2.1vw, 2.1rem); }
 .project-subtitle { margin: 0.65rem 0 0 1.95rem; color: var(--violet-soft); font-size: 0.8rem; line-height: 1.5; }
 .project-description { margin-top: 1rem; font-size: 0.82rem; line-height: 1.8; }
 .project-tags { gap: 0.45rem; margin-top: 1.25rem; }
@@ -1851,7 +1844,7 @@ html {
   .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.95fr); }
   .hero-copy h1 { font-size: clamp(4rem, 7vw, 6rem); }
   .project-content { padding: 1.8rem; }
-  .project-visual { min-height: 23rem; padding: 1.5rem; }
+  .project-visual { min-height: 23rem; padding: 0; }
 }
 
 @media (max-width: 767px) {
@@ -1895,13 +1888,13 @@ html {
     min-height: 0;
     border: 0;
     border-bottom: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
-    padding: 1.4rem;
+    padding: 0;
     grid-column: 1;
     grid-row: 1;
   }
   .project-content,
   .project-card:nth-child(even) .project-content { padding: 1.45rem; grid-column: 1; grid-row: 2; }
-  .project-preview { aspect-ratio: 1.18; }
+  .project-homepage-image { height: auto; min-height: 0; aspect-ratio: 1.55; }
   .project-visual-index { right: 1.4rem; bottom: 0.85rem; }
   .church-site-hero { min-height: 12rem; padding: 1rem; }
   .church-site-art { min-height: 10rem; }
@@ -2182,8 +2175,7 @@ html {
     padding: 1.1rem;
   }
 
-  .project-title-row h3,
-  .project-card:nth-child(3) .project-title-row h3 {
+  .project-title-row h3 {
     font-size: 1.45rem;
   }
 
